@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Theme Test</title>
+    <style>
+      /* Test inline styles với CSS variables */
+      .test-bg {
+        background-color: var(--background);
+        color: var(--foreground);
+        padding: 20px;
+        margin: 10px;
+        border: 1px solid var(--border);
+      }
+
+      .test-card {
+        background-color: var(--card);
+        color: var(--card-foreground);
+        padding: 15px;
+        margin: 10px;
+        border-radius: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="test-bg">
+      <h1>Background Test - Should change color</h1>
+      <p>Background: var(--background)</p>
+      <p>Foreground: var(--foreground)</p>
+    </div>
+
+    <div class="test-card">
+      <h2>Card Test</h2>
+      <p>Card background: var(--card)</p>
+      <p>Card foreground: var(--card-foreground)</p>
+    </div>
+
+    <button onclick="toggleTheme()">Toggle Theme</button>
+
+    <script>
+      function toggleTheme() {
+        const html = document.documentElement;
+        if (html.classList.contains("dark")) {
+          html.classList.remove("dark");
+          console.log("Switched to light theme");
+        } else {
+          html.classList.add("dark");
+          console.log("Switched to dark theme");
+        }
+
+        // Log CSS variable values
+        const computedStyle = getComputedStyle(html);
+        console.log(
+          "--background:",
+          computedStyle.getPropertyValue("--background")
+        );
+        console.log(
+          "--foreground:",
+          computedStyle.getPropertyValue("--foreground")
+        );
+      }
+    </script>
+  </body>
+</html>
